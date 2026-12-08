@@ -1,0 +1,13 @@
+
+CHIP CustomChip1{
+    IN a,b,c,d;
+    OUT out[3];
+
+    PARTS:
+    HalfAdder(a=a , b=b , sum=sum1 , carry=c1 );
+    HalfAdder(a=c , b=d , sum=sum2 , carry=c2 );
+    HalfAdder(a=sum1 , b=sum2 , sum=out[0] , carry=c3 );
+    HalfAdder(a=c3 , b=c1 , sum=sum4 , carry=c5 );
+    HalfAdder(a=sum4 , b=c2 , sum=out[1] , carry=c6 );
+    HalfAdder(a=c5 , b=c6 , sum=out[2] , carry=extra );
+}
