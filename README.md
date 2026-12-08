@@ -1,10 +1,10 @@
-Week-1 Project -1
+<h2>Week-1 Project -1</h2>
 
 It's all about building and understanding how logic gate works and how to implement it using hardware simulator which was, provided by Nand2Tetris.
 Secondly I build logic gate of AND,OR,NOT purely using NAND Gates.
 I also build XOR, MUX, DMUX, and there many variants too.
 
-Week-2 Project -2
+<h2>Week-2 Project -2</h2>
 
 In this project I build some real stuffs of computer i.e Arithmetic Logic Unit.
 Secondly, I build Half Adder, Full Adder, Add-16 bit chip, Increment-16 bit chip and some custom helper chips too.
