@@ -1,0 +1,9 @@
+
+
+CHIP Custom{
+    IN a[3],b[3];
+    OUT out[3];
+    PARTS:
+    And4Way(a[0..2]=a,b[0..2]=b,out[0..1]=out[0..1],out[2]=out[2]);
+
+}

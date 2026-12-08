@@ -1,0 +1,11 @@
+
+
+CHIP AndMuxOr{
+    IN a,b,sel;
+    OUT out;
+    PARTS:
+    And(a=a,b=b,out=aANDb);
+    Or(a=a,b=b,out=aORb);
+    And(a=aORb,b=sel,out=aORbANDsel);
+    Or(a=aANDb,b=aORbANDsel,out=out);
+}

@@ -1,0 +1,32 @@
+// This file is part of www.nand2tetris.org
+// and the book "The Elements of Computing Systems"
+// by Nisan and Schocken, MIT Press.
+/**
+ * 8-way demultiplexor:
+ * [a, b, c, d, e, f, g, h] = [in, 0,  0,  0,  0,  0,  0,  0] if sel = 000
+ *                            [0, in,  0,  0,  0,  0,  0,  0] if sel = 001
+ *                            [0,  0, in,  0,  0,  0,  0,  0] if sel = 010
+ *                            [0,  0,  0, in,  0,  0,  0,  0] if sel = 011
+ *                            [0,  0,  0,  0, in,  0,  0,  0] if sel = 100
+ *                            [0,  0,  0,  0,  0, in,  0,  0] if sel = 101
+ *                            [0,  0,  0,  0,  0,  0, in,  0] if sel = 110
+ *                            [0,  0,  0,  0,  0,  0,  0, in] if sel = 111
+ */
+CHIP DMux8Way {
+    IN in, sel[3];
+    OUT a, b, c, d, e, f, g, h;
+
+    PARTS:
+    // FIRST STAGE
+    DMux(in=in , sel=sel[2] , a=Zfirst , b=Ffirst );
+
+    // SECOND STAGE
+    DMux(in=Zfirst , sel=sel[1] , a=Zsub1second , b=Fsub1second );
+    DMux(in=Ffirst , sel=sel[1] , a=Zsub2second , b=Fsub2second );
+
+    // THIRD STAGE
+    DMux(in=Zsub1second , sel=sel[0] , a=a , b=b ); // 000-001 a,b
+    DMux(in=Fsub1second , sel=sel[0] , a=c , b=d ); // 010-011 c,d
+    DMux(in=Zsub2second , sel=sel[0] , a=e , b=f ); // 100-101 e,f
+    DMux(in=Fsub2second , sel=sel[0] , a=g , b=h ); // 110-111 g,h
+}
